@@ -1,0 +1,3 @@
+[submodule "mednext"]
+	path = mednext
+	url = https://github.com/MIC-DKFZ/MedNeXt.git

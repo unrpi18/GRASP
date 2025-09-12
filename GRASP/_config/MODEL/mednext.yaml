@@ -1,0 +1,6 @@
+defaults:
+  - base
+MedNeXt:
+  MODEL_ID: 'S'
+
+NAME: mednext

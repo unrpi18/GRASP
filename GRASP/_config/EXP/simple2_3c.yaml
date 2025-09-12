@@ -1,0 +1,27 @@
+# @package _global_
+defaults:
+ - simple1_2c
+
+# here we inherit the simple1_2c config and plus/override the following configs
+
+MODEL: 
+  IN_CHANNELS: 3 # 3 channels, ct + pet + anatomy
+  NOF_CHANNELS_NAME: "3c"
+
+DATALOADER:
+  REMOVE_ANA: False # we need to keep the anatomy
+
+
+TRANSFORM:
+  KEYS: ["CTRES", "SUV", "ANA", "SEG"]
+  LOADING:
+      SPACINGD:
+        # consistent with the order of $TRANSFORM.KEYS
+        MODE: ["bilinear", "bilinear", "nearest", "nearest"]
+  MISC:
+    CONCAT_KEYS: ["CTRES", "SUV", "ANA"]
+
+
+
+
+

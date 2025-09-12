@@ -1,0 +1,19 @@
+# dataset config
+NAME: "AutoPET"
+DATA_DIR: ""
+PRECISE_PATTERNS:
+    CTRES: "CTres.nii.gz"
+    ANA: "(?<!interpolated_)ANASEG.nii.gz"
+    SUV: "SUV.nii.gz"
+    SEG: "(?<!ANA)SEG.nii.gz"
+    INTERPOLATED_ANA: "interpolated_ANASEG.nii.gz"
+BLUR_PATTEN: "*.nii.gz"
+OUTPUT_JSON_DIR: "./_assets/split_json"  # <- here is the change line for json creator output directory
+# OmegaConf will replace the variables with the values in the config file
+JSON_PATH_DIR: ${.OUTPUT_JSON_DIR}/${.NAME}
+SPACING_MEDIAN: [2.04, 2.04, 3.0] # autoPET_fg_CTres_SEG spacing
+CTRES_FOREGROUND_MEAN: -79.55364831013831
+CTRES_FOREGROUND_STD: 158.5583080580807
+SUV_FOREGROUND_MEAN: 1.8123563715266162
+SUV_FOREGROUND_STD: 0.3314723210946581
+PATCH_SIZE: [96,96,96]

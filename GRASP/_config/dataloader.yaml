@@ -1,0 +1,5 @@
+# dataloader config 
+DATALOADER:
+  NUM_WORKERS: ${num_workers}
+  BATCH_SIZE: 4
+  REMOVE_ANA: False

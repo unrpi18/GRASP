@@ -1,0 +1,9 @@
+defaults:
+  - base
+  
+UNet:
+  CHANNELS: [32,64,128,256,512,1024]
+  STRIDES: [2,2,2,2,2]
+  NUM_RES_UNITS: 2
+
+NAME: unet

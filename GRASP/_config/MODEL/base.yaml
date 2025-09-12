@@ -1,0 +1,5 @@
+IN_CHANNELS: 2  # PET+CT + anatomy seg
+SPATIAL_DIM: 3  # 3D
+OUT_CHANNELS: 2  # Background + Tumor
+NOF_CHANNELS_NAME: "2c"
+PRE_TRAINED_ANATOMY_CKPT: '/home/kit/anthropomatik/ew2572/trained_old/2_channels/baseline/unet'

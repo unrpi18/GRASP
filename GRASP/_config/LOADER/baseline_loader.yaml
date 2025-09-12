@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+ - ../EXP/base_2d
+
+
+DATASET:
+  JSON_PATH_DIR: "./_assets/split_json/AutoPET"
+
+MISC:
+  SLURM_DIR: ""

@@ -1,0 +1,19 @@
+# dataset config
+NAME: "HECOTOR_Cluster"
+DATA_DIR: ""
+PRECISE_PATTERNS:
+    CTRES: "CTres.nii.gz"
+    ANA: "(?<!interpolated_)ANASEG.nii.gz"
+    SUV: "SUV.nii.gz"
+    SEG: "(?<!ANA)SEG.nii.gz"
+    INTERPOLATED_ANA: "interpolated_ANASEG.nii.gz"
+BLUR_PATTEN: "*.nii.gz"
+OUTPUT_JSON_DIR: "./_assets/split_json"
+# OmegaConf will replace the variables with the values in the config file
+JSON_PATH_DIR: ${.OUTPUT_JSON_DIR}/${.NAME}
+SPACING_MEDIAN: [0.977, 0.977, 3.27] # autoPET_fg_CTres_SEG spacing
+CTRES_FOREGROUND_MEAN: 31.793294743021132
+CTRES_FOREGROUND_STD: 41.282285307412266
+SUV_FOREGROUND_MEAN: 7.150486458097163
+SUV_FOREGROUND_STD: 4.529530737047114
+PATCH_SIZE: [64,64,64]

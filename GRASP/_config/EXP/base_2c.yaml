@@ -1,0 +1,16 @@
+DATALOADER:
+  NUM_WORKERS: 12
+  REMOVE_ANA: True
+
+MODEL: 
+  IN_CHANNELS: 2 # only ct + pet, no anatomy
+  OUT_CHANNELS: 2 #background + label
+
+VALIDATION:
+  SW:
+    BATCH_SIZE: 1
+    OVERLAP: 0.5
+    PATCH_SIZE: [96, 96, 96]
+    
+DATASET:
+  JSON_PATH_DIR: "./_assets/split_json/AutoPET_Cluster"

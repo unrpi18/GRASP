@@ -1,0 +1,31 @@
+MISC: 
+  SLURM_DIR: "" # slurm job id
+  JSON_LIMITED_NUM: 0 # number of json files to limit the number of json files to be processed, 0 means no limit
+  VERBOSE: ${verbose}
+  USE_CROSS_VALIDATION: False # whether to use cross validation
+  JSON_KEEP_HEALTHY: False # whether to keep the healthy json files
+  SAVE_PRED_SEG: False # whether to run inference after training
+  LOGGER:
+     LOG_DIR: "./_assets"
+     LOG_NAME: "training_logs" # default is lightning_logs
+     WANDB:
+        ENABLED: False
+        PROJECT: 'AutoPET'
+        NAME: 'experiment'
+        DIR: ''
+  CHECKPOINT:
+     CKPT_DIR: "./_assets/split_ckpt"
+     MONITOR: "Dice" # see metrics/loss_fn_template.py
+     MODE: "max"
+     TOP_K: 3
+  INFERENCE:
+      OUTPUT_PATH: "./_assets/prediction"
+  EVAL:
+      SEG_FOLDER: ""
+      PRED_FOLDER: ""
+      RESULTS_PATH: "./_assets/prediction/RESULTS"
+  TRAIN:
+      SPLITS: [1]
+
+
+

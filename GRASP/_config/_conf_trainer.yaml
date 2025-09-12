@@ -1,0 +1,30 @@
+TRAINER:
+  MODEL_PARSER:  ${to_lower:${MODEL.NAME}}
+  FUSED: False
+  WARMSTART: False
+  FUSED_AFTER_EPOCHS: 50
+  METRIC_FACTORY:
+    TRAINING_LOSS: "DiceCE"
+    VALIDATION_METRICS: ["Dice"]
+    VALIDATION_APPROACH: "sw" # comes from the registry also see metrics/val_approach.py
+    
+  LEARNING_RATE: 1e-4
+
+  LIGHTNING_SETTINGS:
+    ACCELERATOR: 'gpu'
+    DEVICES: -1
+    PRECISION: '16-mixed'
+    MAX_EPOCHS: 300
+    NUM_NODES: 1
+    CHECK_VAL_EVERY_N_EPOCH: 100
+    # STRATEGY: 'ddp_find_unused_parameters_true'
+    STRATEGY: 'ddp'
+  # you can specify the prediction path here, mainly for the inference and calculate additional metrics
+  PREDICTION:
+    MAIN_PATH: ''
+    CHECKPOINT_PATH: ['${TRAINER.PREDICTION.MAIN_PATH}/fold_0',
+                      '${TRAINER.PREDICTION.MAIN_PATH}/fold_1',
+                      '${TRAINER.PREDICTION.MAIN_PATH}/fold_2',
+                      '${TRAINER.PREDICTION.MAIN_PATH}/fold_3',
+                      '${TRAINER.PREDICTION.MAIN_PATH}/fold_4',
+                    ]

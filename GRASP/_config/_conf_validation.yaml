@@ -1,0 +1,7 @@
+# validation approach config
+VALIDATION:
+  SW:
+    BATCH_SIZE: 4
+    OVERLAP: 0.5
+    PATCH_SIZE: [96, 96, 96]
+    INFERENCE_ONLY: False

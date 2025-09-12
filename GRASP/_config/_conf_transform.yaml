@@ -1,0 +1,56 @@
+# transform config
+TRANSFORM:
+  KEYS: ["CTRES", "SUV", "SEG"]
+  CT_KEYS: "CTRES"
+  ANA_KEYS: "ANA"
+  PET_KEYS: "SUV"
+  LABEL_KEYS: "SEG"
+  ANA_LABEL_KEYS: "ANA_MULTILABEL"
+  CONCAT_NAME: "CONCAT"
+
+  # the name should consistence with the registy name
+  TRAINING_LIST: ["load", "normalization", "patchification","DA","misc"]
+  VALIDATION_LIST: ["load", "normalization", "misc"]
+
+
+  LOADING:
+      SPACINGD:
+        PIXDIM: ${DATASET.SPACING_MEDIAN}
+        # consistent with the order of $TRANSFORM.KEYS
+        MODE: ["bilinear", "bilinear", "nearest"]
+  NORMALIZATION:
+      ClipPercentaged:
+        LOWER_PERCENTILE_CTRES: 0.5
+        UPPER_PERCENTILE_CTRES: 0.995
+        LOWER_PERCENTILE_SUV: 0.01
+        UPPER_PERCENTILE_SUV: 0.999
+      NormalizeIntensityd:
+        SUBTRAHEND_CTRES: ${DATASET.CTRES_FOREGROUND_MEAN}
+        DIVISOR_CTRES: ${DATASET.CTRES_FOREGROUND_STD}
+        SUBTRAHEND_SUV: ${DATASET.SUV_FOREGROUND_MEAN}
+        DIVISOR_SUV:  ${DATASET.SUV_FOREGROUND_STD}
+
+  PATCHIFY:
+      RandCropByPosNegLabeld:
+        PATCH_SIZE: [96, 96, 96]
+        POS: 2
+        NEG: 1
+        NUM_SAMPLES: 50
+      CT_THRESHOLD_VALUE: -800 
+      CT_THRESHOLD: ${compute_ct_threshold:${DATASET.CTRES_FOREGROUND_MEAN},${DATASET.CTRES_FOREGROUND_STD},${.CT_THRESHOLD_VALUE}}
+
+  DA:
+    RAND_FLIP:
+      PROBABILITY: 0.05
+    RAND_ROTATE:
+      PROBABILITY: 0.05
+    RAND_SHIFT:
+      PROBABILITY: 0.1
+      OFFSETS: 0.15
+    IMAGE:
+      KEYS: ["CTRES", "SUV"]
+    
+    
+  MISC:
+    CONCAT_KEYS: ["CTRES", "SUV"]
+    TO_TENSOR: ["CONCAT", "SEG"]

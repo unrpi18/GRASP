@@ -1,0 +1,33 @@
+defaults:
+  - _conf_common
+  # DATASET is the relative parent path to the ${dataset.yaml} file. sensitive to the big and small case.
+  - DATASET: autopet
+  - _conf_transform
+  - dataloader
+  # MODEL is the relative parent path to the ${model.yaml} file. sensitive to the big and small case.
+  - MODEL: unet
+  - _conf_trainer
+  - _conf_validation
+  # misc is our own config for slurm runtime dir the default is empty.
+  # change it by overriding it during the slurm submission using the command:
+  # python ${entrypoint}.py ++MISC.SLURM_DIR=${TMPDIR}
+  - _conf_misc
+  - _conf_fusion
+  - _self_
+  # disable hydra logging -> output folder
+  # https://stackoverflow.com/questions/65104134/disable-file-output-of-hydra
+  - override hydra/hydra_logging: disabled  
+  - override hydra/job_logging: disabled
+
+# hydra misc it's not related to the project
+misc:
+  output_dir: "../.."
+  paths_catalog: ${hydra:runtime.cwd}/paths_catalog.py
+  dtype: "float32"
+  amp_verbose: false
+  seed: -1
+
+hydra:  
+  output_subdir: null  
+  run:  
+    dir: .

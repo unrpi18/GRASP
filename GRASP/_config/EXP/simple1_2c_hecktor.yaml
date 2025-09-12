@@ -1,0 +1,16 @@
+# @package _global_
+defaults:
+ - base_2c
+
+# for the hecktor dataset, the patch size is 64, 64, 64, -> here we override the patch size
+TRANSFORM:
+  PATCHIFY:
+      RandCropByPosNegLabeld:
+        PATCH_SIZE: [64, 64, 64]
+VALIDATION:
+  SW:
+    PATCH_SIZE: [64, 64, 64]
+
+# you can specify the json path dir here
+DATASET:
+  JSON_PATH_DIR: "./_assets/split_json/HECKTOR_Cluster"
