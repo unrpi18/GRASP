@@ -5,9 +5,9 @@
 <p align="center">
     <a href="https://arxiv.org/abs/2508.03374">
     <img src="https://img.shields.io/badge/PDF-arXiv-brightgreen" /></a>
-    <a href="https://github.com/alexanderjaus/APEx/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" /></a>
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" /></a>
 </p>
+
 
 
 ## Description
