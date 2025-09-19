@@ -45,11 +45,11 @@ GRASP/
 |   |   ├── autopet.yaml
 |   |   ├── hecktor.yaml
 |   ├── EXP/
-|   |   ├── base_2d.yaml
-|   |   ├── simple1_2d.yaml
-|   |   ├── simple1_2d_hecktor.yaml
-|   |   ├── simple2_3d.yaml
-|   |   ├── simple2_3d_hecktor.yaml
+|   |   ├── base_2c.yaml
+|   |   ├── simple1_2c.yaml
+|   |   ├── simple1_2c_hecktor.yaml
+|   |   ├── simple2_3c.yaml
+|   |   ├── simple2_3c_hecktor.yaml
 |   |   ├── ...
 |   ├── LOADER/
 |   ├── MODEL/
@@ -107,7 +107,7 @@ python -m GRASP.scripts.train \
 #### Complex Example for Fusion Model (Tensorboard)
 ```sh
 python -m GRASP.scripts.train \
-    +EXP=simple1_2d \  # the experiment name
+    +EXP=simple1_2c \  # the experiment name
     MODEL=mixtureunet  \  # the model name
     DATASET.DATA_DIR="$data_dir" \  # the root directory of the dataset, which are used to add the data path during the training
     TRAINER.LIGHTNING_SETTINGS.DEVICES=-1 \  # the number of GPUs to use
